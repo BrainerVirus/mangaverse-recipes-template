@@ -31,7 +31,7 @@
       "suggestive": false,
       "violence": false
     },
-    "signature": "1BPDJMknRbYCcs72zu8FS0NhbbwgS98LQd0w5clQwF3FFb8bQtM3ItR7bswjwWCtHln6MN--tRppEEdWBVn1BQ"
+    "signature": "Oipz-SavgZjti8z0ww4JEnTLVWT68AZ3f7namyb2DfJyeLR6UJCeqjgIcilqXTUJvq3UwYeD6gVsQzRVyxJVAA"
   },
   "recipe": {
     "schemaVersion": 1,
@@ -220,7 +220,7 @@
       "algorithm": "Ed25519",
       "publisherId": "fixture-publisher",
       "keyId": "fixture-key-1",
-      "publicKey": "Kq5to8AveimiZfUQvQUsYRite6dnpZHnRtFLPrfJZ3Q",
+      "publicKey": "NB8Rp-T-fDuMDIeSPXvi3-9kRear6HPhNKZIPwjlcOY",
       "status": "active"
     }
   ]
