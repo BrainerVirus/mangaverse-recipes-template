@@ -52,4 +52,11 @@ GET-only web access for approved sources, and user-assisted desktop clearance on
 per domain. The checked-out `docs/overhaul/05-providers.md` excludes circumvention
 and spoofing. The current strict schema has no generic clearance field. Document
 requirements in the family README until supported; never distribute cookies,
-credentials or bypass code. Signing does not grant web approval.
+credentials or bypass code.
+
+**Platform boundary (Web vs Desktop):** Signing a family registry does not grant
+web gateway approval. The Electron desktop app runs any user-installed recipe
+directly from the user's own IP with no account required. The invite-only web
+app's shared Cloudflare gateway proxies only MangaDex and reviewed, owner-signed
+official families that pass Cloudflare Worker egress; third-party community
+families and datacenter-blocked sources remain **Desktop only** on web.
