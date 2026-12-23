@@ -25,6 +25,37 @@ synthetic. The sample key was discarded and the sample Pages address is a placeh
    family in a registry-capable client, use the absolute Pages `index.json` URL.
    App versions without link support can import a `signed/<id>.json` URL manually.
 
+## Daily source check
+
+`.github/workflows/source-health.yml` tests every recipe against its real site once a
+day and keeps one issue per broken source, assigned to the repository owner. It needs
+Issues and Actions turned on, and no secret.
+
+- Two failed runs in a row open an issue. Later runs comment on it when the failure
+  changes, or once a week. The next pass closes it.
+- **The recipe needs a fix** means the site answered but the recipe could not read it.
+  **The site cannot be reached from GitHub** means no answer or a refusal. Some sites
+  block GitHub's servers and still work for readers, so open the source in the app first.
+- Close an issue as **not planned** to mute that kind of failure for that source.
+- The test searches for `one`. To use another text, add `source-health.json`:
+  `{ "demo.recipe.json": { "query": "a title" } }`. Do this when the default search
+  finds nothing, or finds a title with paid chapters.
+- Recipes on example hosts, such as the fixture, are skipped.
+- One source gets 15 minutes and all sources together 70. A source left over is not
+  tested, its issue stays as it is and the workflow run fails. Another source is first
+  every day.
+- GitHub turns off scheduled workflows after 60 days without repository activity. After
+  45 days without a commit the check opens a reminder issue. Push any commit to keep it
+  running. If it already stopped, use **Actions → Source health → Enable workflow**.
+- Forks start with scheduled workflows off. Enable the workflow once in a fork.
+
+To test one recipe on your computer: `node scripts/recipe-test.mjs recipes/<file>`.
+Needs Node 24, no `npm ci`.
+
+The workflow, `scripts/source-health.mjs`, `scripts/recipe-test.mjs` and its licenses file
+are generated. Update them from a MangaVerse checkout with
+`pnpm recipe:health-kit <this repository>`.
+
 ## Wire format
 
 `registry-import.ts` reads `name`, `registryUrl`, `publisherKeys`, and `entries`.
